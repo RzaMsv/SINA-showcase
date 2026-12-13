@@ -2,7 +2,7 @@
 
 > **Project showcase.** This page describes SINA and shows how it looks. The source code and app downloads are not public.
 
-**A desktop app that makes the University of Utah's CHPC clusters easy to use, for people who don't want to live in a terminal.**
+**A desktop app for University of Utah researchers who can't code, or don't want to, and still want to use HPC environments through AI agents.** You need a CHPC account to sign in.
 
 Sign in once, then run terminals, move files, submit and watch Slurm jobs, switch conda environments, and talk to AI coding agents, all in one window. It runs on macOS and Windows and needs no admin rights.
 
@@ -25,12 +25,22 @@ SINA is a helper, not a replacement for understanding your tools. You are still 
 | Area | What it does |
 |---|---|
 | **Sign-in** | uID, campus password and Duo. Choose Granite, Notchpeak, Kingspeak, Lonepeak, Frisco or Redwood. Your password is never stored. |
-| **AI agents** (left) | **SINA** (Codex, signs in with your U of U ChatGPT Edu account), **Claude Code** (needs your own subscription or API key), **Qwen** (CHPC's local model, no sign-in), **OpenCode** (CHPC-hosted model, no sign-in). Hidden on Redwood, where CHPC doesn't allow them. |
+| **AI agents** (left) | Four agents, all named SINA: **SINA (GPT)** (Codex, signs in with your U of U ChatGPT Edu account), **SINA (Free)** (CHPC's local Qwen model, no sign-in), **SINA (Claude)** (needs your own subscription or API key) and **SINA (OpenCode)** (CHPC-hosted model, no sign-in). They share one lab memory, described below. Hidden on Redwood, where CHPC doesn't allow them. |
 | **Conda environments** (left) | Lists your environments. Click one to activate it in the open shell, or add it to a batch job. |
 | **Shell and agent tabs** (middle) | Real terminals on the cluster, as many tabs as you like. |
 | **Files** (right) | Home and Scratch, upload and download (files or folders), copy, cut, paste, new folder, **Delete**, and **Copy path** for the folder you are in. |
 | **Jobs** (right) | Submit, Monitor, Stats and Cluster tabs, described below. |
-| **Full screen** | The chat and the Files/Jobs panel can each fill the window (the ⤢ buttons, ⌘J or Ctrl+J). |
+| **Focus mode** | Hide the left sidebar and the Files/Jobs panel to give the shell the whole window. SINA remembers the sidebar setting. |
+| **Search and viewer** | Search inside any terminal's output, and double-click a file to read it in a pop-up viewer. |
+
+## Shared memory: the lab hive mind
+
+AI agents forget everything when a session ends, and each one normally starts from zero. SINA gives its agents two memory layers instead:
+
+- **A private memory for each user.** What an agent learns about your projects and preferences stays with you.
+- **A shared lab memory, the "hive mind."** Lab-wide knowledge, such as how to write a Slurm script for the lab's account and GPUs, is kept in one place that every lab member's agents can read.
+
+Codex, Claude Code and OpenCode all use the same memory, so you can switch between them without re-explaining your setup, and each can submit and monitor jobs.
 
 ## Submitting jobs
 
