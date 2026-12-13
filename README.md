@@ -38,17 +38,19 @@ The goal is not to conceal the cluster. The goal is to make its important contro
 | **Jobs** | Build and submit batch or interactive Slurm jobs, then inspect queue state, usage history, and cluster information. |
 | **Focus mode** | Collapse side panels when you want a full-width shell or agent view. |
 
-## AI assistance with lab context
+## AI assistance and the lab's “hive mind”
 
 SINA treats AI agents as part of a research workflow, not as a separate chat window. An agent can help interpret an error, draft a Slurm script, explain an environment, or guide a user through a file-based task while the associated terminal and job controls remain visible.
 
-The SINA workflow can also provide durable, file-based research context:
+The Safavi Lab calls SINA's shared knowledge layer the **hive mind**: a deliberately informal name for a practical, file-based memory system that lets useful context accumulate across sessions and collaborators.
+
+The SINA workflow provides two durable layers of research context:
 
 - **Shared lab memory** captures reusable lab knowledge such as infrastructure conventions, recurring workflows, troubleshooting notes, and project context.
 - **Private memory** keeps a user's conversation archives and personal working notes separate from the shared lab knowledge base.
 - **Attributed memory files** record their creator and date, making it possible to preserve provenance as the shared knowledge base grows.
 
-This is not model retraining. It is a transparent, inspectable knowledge layer that helps the agents begin with useful lab context instead of rediscovering the same operational details in every session.
+The hive mind is not model retraining or a claim of collective intelligence. It is a transparent, inspectable knowledge layer that helps agents begin with useful lab context instead of rediscovering the same operational details in every session.
 
 ## From idea to Slurm job
 
